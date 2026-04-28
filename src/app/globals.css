@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite: #1A1D21;
+  --color-amber: #FFB454;
+  --color-red: #E63946;
+  --color-cyan: #22D3EE;
+  --color-carbon-100: #F1F3F5;
+  --color-carbon-200: #E9ECEF;
+  --color-carbon-300: #DEE2E6;
+  --color-carbon-400: #CED4DA;
+  --color-carbon-500: #ADB5BD;
+  --color-carbon-600: #6C757D;
+  --color-carbon-700: #495057;
+  --color-carbon-800: #343A40;
+  --color-carbon-900: #212529;
+
+  --font-sans: "Inter", var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: "JetBrains Mono", var(--font-geist-mono), ui-monospace, SFMono-Regular;
+}
+
+:root {
+  --background: var(--color-graphite);
+  --foreground: var(--color-carbon-100);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+pre, code {
+  font-family: var(--font-mono);
+}
+
+/* Custom Utilities */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility glass {
+  background: rgba(26, 29, 33, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility tactical-border {
+  border: 1px solid rgba(255, 180, 84, 0.2);
+}
+
+@utility neon-glow-amber {
+  box-shadow: 0 0 15px rgba(255, 180, 84, 0.3);
+}
