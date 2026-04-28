@@ -1,32 +1,52 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
-const threats = [
-  { id: "T-892", type: "PHISHING", location: "London, UK", status: "BLOCKED", risk: "HIGH" },
-  { id: "T-441", type: "RANSOMWARE", location: "Manchester, UK", status: "MITIGATED", risk: "CRITICAL" },
-  { id: "T-112", type: "SQL-INJECTION", location: "Birmingham, UK", status: "LOGGED", risk: "MEDIUM" },
-  { id: "T-673", type: "BRUTE-FORCE", location: "Glasgow, UK", status: "BLOCKED", risk: "HIGH" },
-  { id: "T-229", type: "ZERO-DAY", location: "Bristol, UK", status: "ANALYZING", risk: "CRITICAL" },
-  { id: "T-554", type: "XSS-ATTACK", location: "Leeds, UK", status: "FILTERED", risk: "LOW" },
-];
-
 export default function ThreatTicker() {
+  const [threats, setThreats] = useState<any[]>([]);
   const tickerRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<gsap.core.Tween | null>(null);
+
+  const fetchThreats = async () => {
+    try {
+      const res = await fetch("/api/threats");
+      const data = await res.json();
+      setThreats(data);
+    } catch (err) {
+      console.error("Failed to fetch threats", err);
+    }
+  };
 
   useEffect(() => {
-    if (!tickerRef.current) return;
+    fetchThreats();
+    const interval = setInterval(fetchThreats, 30000); // Refresh data every 30s
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (!tickerRef.current || threats.length === 0) return;
+
+    // Kill existing animation if any
+    if (animationRef.current) {
+      animationRef.current.kill();
+    }
 
     const tickerWidth = tickerRef.current.scrollWidth;
     
-    gsap.to(tickerRef.current, {
+    animationRef.current = gsap.to(tickerRef.current, {
       x: `-${tickerWidth / 2}`,
-      duration: 30,
+      duration: 40,
       ease: "none",
       repeat: -1,
     });
-  }, []);
+
+    return () => {
+      if (animationRef.current) animationRef.current.kill();
+    };
+  }, [threats]);
+
+  if (threats.length === 0) return <div className="h-[41px] bg-graphite border-y border-white/5" />;
 
   return (
     <div className="w-full bg-graphite border-y border-white/5 overflow-hidden py-3">
